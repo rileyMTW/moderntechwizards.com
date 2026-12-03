@@ -31,6 +31,8 @@ jobs:
       - run: npx vite build
       # Serve index.html for unknown paths so client-side routes work on refresh
       - run: cp dist/public/index.html dist/public/404.html
+      # Real 200 pages for the routes that reviewers and crawlers check (Stripe, Twilio texting registration)
+      - run: for p in terms privacy services voice about contact; do mkdir -p dist/public/$p && cp dist/public/index.html dist/public/$p/index.html; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/public

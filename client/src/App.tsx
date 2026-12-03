@@ -11,6 +11,8 @@ import VoiceAgentsPage from "@/pages/VoiceAgentsPage";
 import AboutPage from "@/pages/AboutPage";
 import ContactPage from "@/pages/ContactPage";
 import NotFound from "@/pages/not-found";
+import LegalPage from "@/pages/LegalPage";
+import { EFFECTIVE, TERMS, TERMS_INTRO, PRIVACY, PRIVACY_INTRO } from "@/pages/legalText";
 
 function Router() {
   return (
@@ -23,6 +25,8 @@ function Router() {
           <Route path="/voice" component={VoiceAgentsPage} />
           <Route path="/about" component={AboutPage} />
           <Route path="/contact" component={ContactPage} />
+          <Route path="/terms">{() => <LegalPage title="Terms of Service" intro={TERMS_INTRO} effective={EFFECTIVE} sections={TERMS} />}</Route>
+          <Route path="/privacy">{() => <LegalPage title="Privacy Policy" intro={PRIVACY_INTRO} effective={EFFECTIVE} sections={PRIVACY} />}</Route>
           {/* Redirect retired routes from the previous site version */}
           <Route path="/demo">{() => <Redirect to="/voice" />}</Route>
           <Route path="/products">{() => <Redirect to="/services" />}</Route>
